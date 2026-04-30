@@ -30,7 +30,7 @@ class AuditLog {
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
             );
 
-            $stmt->bind_param('issssssss', $userId, $action, $status, $details, $ipAddress, $userAgent, $resourceType, $resourceId, $timestamp);
+            $stmt->bind_param('issssssis', $userId, $action, $status, $details, $ipAddress, $userAgent, $resourceType, $resourceId, $timestamp);
 
             return $stmt->execute();
         } catch (Exception $e) {

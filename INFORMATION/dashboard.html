@@ -1,0 +1,362 @@
+<?php
+/**
+ * INFORMATION SYSTEM - Landing Page
+ * Provides quick navigation and status
+ */
+
+require_once __DIR__ . '/config/config.php';
+
+// Quick status check
+$dbConnected = true;
+try {
+    $testConn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+    if ($testConn->connect_error) { $dbConnected = false; } $testConn->close();
+} catch (Exception $e) { $dbConnected = false; } ?>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Authentication System</title>
+    <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+
+      body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+      }
+
+      .container {
+          background: white;
+          border-radius: 15px;
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+          max-width: 1000px;
+          width: 100%;
+          padding: 60px 40px;
+      }
+
+      .header {
+          text-align: center;
+          margin-bottom: 40px;
+      }
+
+      .header h1 {
+          color: #333;
+          font-size: 36px;
+          margin-bottom: 10px;
+      }
+
+      .header p {
+          color: #666;
+          font-size: 16px;
+      }
+
+      .status {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          margin-bottom: 20px;
+          font-size: 14px;
+          color: #666;
+      }
+
+      .status-indicator {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: <?php echo $dbConnected ? '#28a745' : '#dc3545'; ?>;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 30px;
+          margin-bottom: 40px;
+      }
+
+      .card {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: white;
+          padding: 30px;
+          border-radius: 10px;
+          text-align: center;
+          cursor: pointer;
+          transition: transform 0.3s, box-shadow 0.3s;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+      }
+
+      .card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      }
+
+      .card-icon {
+          font-size: 40px;
+          margin-bottom: 15px;
+      }
+
+      .card-title {
+          font-size: 20px;
+          font-weight: 600;
+          margin-bottom: 8px;
+      }
+
+      .card-desc {
+          font-size: 13px;
+          opacity: 0.9;
+          margin-bottom: 15px;
+      }
+
+      .card-btn {
+          background: rgba(255, 255, 255, 0.2);
+          border: 1px solid rgba(255, 255, 255, 0.5);
+          color: white;
+          padding: 10px 20px;
+          border-radius: 5px;
+          cursor: pointer;
+          text-decoration: none;
+          font-weight: 600;
+          transition: background 0.3s;
+          display: inline-block;
+      }
+
+      .card-btn:hover {
+          background: rgba(255, 255, 255, 0.3);
+      }
+
+      .docs {
+          background: #f9f9f9;
+          padding: 30px;
+          border-radius: 10px;
+          margin-bottom: 30px;
+      }
+
+      .docs h3 {
+          color: #333;
+          margin-bottom: 15px;
+          font-size: 16px;
+      }
+
+      .docs-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 15px;
+      }
+
+      .doc-link {
+          background: white;
+          padding: 15px;
+          border-radius: 5px;
+          border-left: 4px solid #667eea;
+          text-decoration: none;
+          color: #333;
+          transition: background 0.3s;
+      }
+
+      .doc-link:hover {
+          background: #f0f0f0;
+      }
+
+      .doc-link strong {
+          color: #667eea;
+          display: block;
+          margin-bottom: 3px;
+      }
+
+      .doc-link small {
+          color: #666;
+      }
+
+      .footer {
+          text-align: center;
+          color: #999;
+          font-size: 12px;
+          border-top: 1px solid #eee;
+          padding-top: 20px;
+      }
+
+      .quick-info {
+          background: #e7f3ff;
+          border-left: 4px solid #2196F3;
+          padding: 15px;
+          border-radius: 5px;
+          margin-bottom: 30px;
+          color: #1565c0;
+      }
+
+      .quick-info strong {
+          display: block;
+          margin-bottom: 8px;
+      }
+
+      code {
+          background: #f0f0f0;
+          padding: 2px 6px;
+          border-radius: 3px;
+          font-family: 'Courier New', monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🔐 Secure Authentication System</h1>
+        <p>Complete PHP Authentication & Authorization Platform</p>
+        <div class="status">
+          <div class="status-indicator"></div>
+          <span
+            >System Status: <?php echo $dbConnected ? '✅ Ready' : '⚠️ Check
+            Setup'; ?></span
+          >
+        </div>
+      </div>
+
+      <?php if ($dbConnected): ?>
+      <div class="quick-info">
+        <strong>✅ System is ready! Quick start:</strong>
+        Default credentials: <code>admin@example.com</code> /
+        <code>Admin@123</code><br />
+        <small style="color: #1565c0">Change these after first login!</small>
+      </div>
+      <?php else: ?>
+      <div
+        class="quick-info"
+        style="background: #fff3cd; border-left-color: #ffc107; color: #856404"
+      >
+        <strong>⚠️ Database not detected!</strong>
+        Run setup.php to initialize the system.
+      </div>
+      <?php endif; ?>
+
+      <div class="grid">
+        <a href="pages/login.php" class="card">
+          <div>
+            <div class="card-icon">🔑</div>
+            <div class="card-title">Login</div>
+            <div class="card-desc">Access your account and dashboard</div>
+          </div>
+          <button class="card-btn">Go to Login →</button>
+        </a>
+
+        <a href="pages/signup.php" class="card">
+          <div>
+            <div class="card-icon">📝</div>
+            <div class="card-title">Sign Up</div>
+            <div class="card-desc">Create a new account with validation</div>
+          </div>
+          <button class="card-btn">Create Account →</button>
+        </a>
+
+        <a href="verify.php" class="card">
+          <div>
+            <div class="card-icon">🔍</div>
+            <div class="card-title">Verify System</div>
+            <div class="card-desc">Check system health and diagnostics</div>
+          </div>
+          <button class="card-btn">Run Diagnostics →</button>
+        </a>
+      </div>
+
+      <div class="docs">
+        <h3>📚 Documentation & Guides</h3>
+        <div class="docs-grid">
+          <a href="QUICK_START.md" class="doc-link" target="_blank">
+            <strong>⚡ Quick Start</strong>
+            <small>30-second setup guide</small>
+          </a>
+          <a href="COMPLETE_SETUP_GUIDE.md" class="doc-link" target="_blank">
+            <strong>📖 Complete Guide</strong>
+            <small>Comprehensive setup documentation</small>
+          </a>
+          <a href="STARTUP_CHECKLIST.md" class="doc-link" target="_blank">
+            <strong>✅ Startup Checklist</strong>
+            <small>Phase-by-phase verification</small>
+          </a>
+          <a href="README.md" class="doc-link" target="_blank">
+            <strong>ℹ️ Project Overview</strong>
+            <small>Features and capabilities</small>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top: 30px">
+        <div
+          style="
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+          "
+        >
+          <strong style="color: #333; display: block; margin-bottom: 10px"
+            >✨ Key Features:</strong
+          >
+          <ul
+            style="
+              color: #666;
+              font-size: 13px;
+              line-height: 1.8;
+              margin-left: 20px;
+            "
+          >
+            <li>🔒 Bcrypt password hashing</li>
+            <li>🔐 AES-256 data encryption</li>
+            <li>📋 Audit logging system</li>
+            <li>👥 Role-based access control</li>
+            <li>⏱️ Rate limiting & session timeouts</li>
+            <li>🛡️ CSRF protection</li>
+            <li>📊 Admin dashboard</li>
+          </ul>
+        </div>
+
+        <div
+          style="
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+          "
+        >
+          <strong style="color: #333; display: block; margin-bottom: 10px"
+            >🚀 Next Steps:</strong
+          >
+          <ol
+            style="
+              color: #666;
+              font-size: 13px;
+              line-height: 1.8;
+              margin-left: 20px;
+            "
+          >
+            <li>Check system status above ✅</li>
+            <li>Login with default credentials</li>
+            <li>Create test user account</li>
+            <li>Test all features</li>
+            <li>Change default passwords</li>
+            <li>Read security docs</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>
+          Secure Authentication System v1.0.0 | PHP 7.4+ | MySQL 5.7+ | Last
+          Updated: April 2026
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
