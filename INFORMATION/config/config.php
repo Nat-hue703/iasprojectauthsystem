@@ -7,8 +7,8 @@
 // Database Configuration
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'auth_system');
+define('DB_PASS', '');  // XAMPP default is blank
+define('DB_NAME', 'auth_system');  // Must match database created above
 define('DB_PORT', 3306);
 
 // Application Settings
@@ -18,7 +18,8 @@ define('SESSION_TIMEOUT', 1800); // 30 minutes
 
 // Security Settings
 define('HASH_ALGORITHM', 'sha256');
-define('ENCRYPTION_KEY', 'your-secret-encryption-key-change-this');
+// ⚠️ CHANGE THIS - Generate a random key
+define('ENCRYPTION_KEY', '6f7c3e1a9d5b2f8e4c6a9d2b7e1f5a3c8b6d9e2f');  
 define('JWT_SECRET', 'your-jwt-secret-key-change-this');
 
 // Encryption cipher

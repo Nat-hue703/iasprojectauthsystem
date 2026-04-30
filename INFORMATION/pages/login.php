@@ -7,6 +7,11 @@ $auth = new Auth();
 $error = '';
 $success = '';
 
+// success message display
+if (!empty($_GET['message'])) {
+    $success = htmlspecialchars($_GET['message']);
+}
+
 // If already logged in, redirect to dashboard
 if ($auth->isLoggedIn()) {
     header('Location: dashboard.php');
